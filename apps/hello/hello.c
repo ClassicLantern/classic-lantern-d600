@@ -21,8 +21,8 @@ static void write_hello(void){
     u32 done = 0; CF_write(fd, buf, (u32)(p - buf), &done); CF_close(fd);
 }
 
-int app_main(u32 pkg, u32 *cbslot){
-    (void)pkg;
+int app_main(u32 pkg, u32 *cbslot, const cl_ctx *ctx){
+    (void)pkg; (void)ctx;
     presses = 1;
     write_hello();
     CL_REGISTER_LONG_PRESS(cbslot);

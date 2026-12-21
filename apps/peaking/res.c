@@ -40,6 +40,7 @@ static pk_state g_pk;
 static const u32 sens_base[4]={12,9,6,4};     /* level 0 = fewest marks ... 3 = most marks */
 u32 g_base;                                     /* threshold base in use */
 #define KB_DEF 10
+char g_cfgpath[48]="A:\\D600MOD\\PEAKING.TXT";   /* replaced by the installer when loaded by the launcher */
 u32 g_kb=KB_DEF, g_kauto=1;           /* brightness threshold strength x10 (B in PEAKING.TXT; 0 = off); no B = automatic */
 typedef void *(*malloc_t)(u32);
 #define movie_malloc ((malloc_t)0x000695C0)
@@ -92,9 +93,9 @@ u32 res_prepare(u32 base){
     memset(&I,0,sizeof I); I.base=base; I.tim_install=now_tim(); I.magic=0x5045414B;
     g_orig52=IRQ_TABLE[IRQ_TFT];
     g_sens=SENS_DEF; g_cfg=0; g_base=sens_base[SENS_DEF]; g_kb=KB_DEF; g_kauto=1; g_capreq=g_capdone=0;
-    {   /* optional A:\\D600MOD\\PEAKING.TXT: 0-3 = level (0 fewest marks, 3 most); 10-40 = threshold base */
+    {   /* optional settings file (APPS\\PEAKING\\PEAKING.TXT or D600MOD\\PEAKING.TXT): 0-3 = level (0 fewest marks, 3 most); 10-40 = threshold base */
         char b[64]; u32 got=0;
-        int fd=CF_open("A:\\D600MOD\\PEAKING.TXT",0,0);
+        int fd=CF_open(g_cfgpath,0,0);
         if(fd>=0){
             if(CF_read(fd,b,sizeof b,&got)<0) got=0;
             CF_close(fd);
@@ -161,8 +162,9 @@ u32 res_log(u32 ev){
     g_ncalls++; I.tim_dump=now_tim(); I.dumps=g_ncalls;
     CF_mkdir("A:\\LOGS",0);
     tp=TXTBUF;
-    ps("Classic Lantern D600 focus peaking 1.0 (v26), log #"); pd(g_ncalls); nl();
+    ps("Classic Lantern D600 focus peaking 1.1, log #"); pd(g_ncalls); nl();
     ps("PEAKING.TXT level/base "); pd(g_sens); ps(", threshold base "); pd(g_base);
+    ps(" ["); ps(g_cfgpath); ps("]");
     ps(g_cfg==1?" (from PEAKING.TXT)":g_cfg==2?" (PEAKING.TXT not valid: default)":" (no PEAKING.TXT: default)"); nl();
     if(g_kauto){ ps("brightness threshold: automatic, now B"); pd(g_pk.kbe); }
     else { ps("brightness threshold: B"); pd(g_kb); ps(g_kb?" (fixed)":" (off)"); }

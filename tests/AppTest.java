@@ -23,8 +23,24 @@ public class AppTest {
     }
     static String cstr(int a){ StringBuilder s=new StringBuilder(); for(int c;(c=mem.loadUnsigned8(a++))!=0;) s.append((char)c); return s.toString(); }
     static void ret(int v){ cpu.setReg(4,v); cpu.pc=cpu.getReg(FrCPUState.RP); }
+    static java.util.List<String[]> dirList=new java.util.ArrayList<>(); static int dirPos=0;
     static boolean intercept(){
         int pc=cpu.pc;
+        if(pc==0x0016E5DC){ // CF_opendir(path, &dir): list children of path from the simulated card
+            String p=cstr(cpu.getReg(4)).toUpperCase()+"\\"; calls.add("opendir "+p);
+            java.util.TreeMap<String,String> ch=new java.util.TreeMap<>();
+            for(String k: files.keySet()){ String K=k.toUpperCase(); if(K.startsWith(p)){ String rest=K.substring(p.length()); int i=rest.indexOf('\\'); if(i<0) ch.put(rest,"f"); else ch.put(rest.substring(0,i),"d"); } }
+            if(ch.isEmpty()){ ret(-5); return true; }
+            dirList.clear(); dirList.add(new String[]{".","d"}); dirList.add(new String[]{"..","d"});
+            for(java.util.Map.Entry<String,String> e: ch.descendingMap().entrySet()) dirList.add(new String[]{e.getKey(),e.getValue()});  // unsorted on purpose
+            dirPos=0; mem.store32(cpu.getReg(5),1); ret(0); return true; }
+        if(pc==0x0016E648){ // CF_readdir(dir, entry)
+            if(dirPos>=dirList.size()){ ret(0x80000030); return true; }
+            String[] e=dirList.get(dirPos++); int b=cpu.getReg(5);
+            for(int i=0;i<0x220;i++) mem.store8(b+i,0x5A);
+            for(int i=0;i<e[0].length();i++) mem.store8(b+i,e[0].charAt(i)); mem.store8(b+e[0].length(),0);
+            mem.store8(b+0x20E,e[1].equals("d")?0x10:0x20); ret(0); return true; }
+        if(pc==0x0016E67C){ calls.add("closedir"); ret(0); return true; }
         if(pc==CF_STAT){ String n=cstr(cpu.getReg(4)); calls.add("stat "+n); byte[] f=files.get(n); if(f==null){ret(-1);return true;} mem.store32(cpu.getReg(5)+0x214,f.length); ret(0); return true; }
         if(pc==CF_OPEN){ String n=cstr(cpu.getReg(4)); calls.add("open "+n); if(!files.containsKey(n)){ret(-2);return true;} openName=n; ret(7); return true; }
         if(pc==CF_READ){ byte[] f=files.get(openName); int b=cpu.getReg(5), n=Math.min(cpu.getReg(6),f.length); for(int i=0;i<n;i++) mem.store8(b+i,f[i]&0xFF); mem.store32(cpu.getReg(7),n); calls.add("read "+n); ret(0); return true; }

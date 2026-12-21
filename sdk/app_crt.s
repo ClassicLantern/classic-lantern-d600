@@ -2,8 +2,9 @@
    The loader calls it with
      R4 = address of the package (16-byte header; the code starts at R4+16)
      R5 = pointer to the callback slot (the module may store a function there)
+     R6 = launcher context (only valid if it points to a cl_ctx with magic "CLAP"; see d600.h)
    It first relocates itself with its table (offsets of 32-bit words, 2-byte aligned) and then calls
-   app_main(R4, R5) without executing any instruction that was already patched. */
+   app_main(R4, R5, R6) without executing any instruction that was already patched. */
  .section .text.start,"ax"
  .global _start
 _start:
@@ -14,6 +15,7 @@ _start:
 1:
  st rp,@-r15
  stm1 (r8,r9,r10,r11)
+ st r6,@-r15             /* keep R6 (launcher context) for app_main */
  mov r4,r8               /* r8 = package */
  mov r5,r9               /* r9 = callback slot */
  mov r4,r10
@@ -57,6 +59,7 @@ _start:
  nop
  mov r8,r4
  mov r9,r5
+ ld @r15+,r6
  call @r12
  ldm1 (r8,r9,r10,r11)
  ld @r15+,rp

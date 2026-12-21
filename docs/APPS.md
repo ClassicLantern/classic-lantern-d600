@@ -19,9 +19,9 @@ Build an app:
 python3 sdk/mkapp.py D600APP.BIN apps/hello/hello.c
 ```
 
-Copy the result to `D600MOD/APPS/` on the card in slot 1 and add its file name (8.3, for example
-`MYAPP.BIN`) to `D600MOD/APPS.TXT`. The launcher loads the listed apps in order with exactly the
-same contract as the Classic Lantern loader, so an app also works on its own as
+Put it on the card as `APPS/MYAPP/MYAPP.BIN` (folder and program with the same name, 1–8 letters,
+digits, `_` or `-`), together with any files of its own. The launcher loads every app in `APPS`
+with exactly the same contract as the Classic Lantern loader, so an app also works on its own as
 `D600MOD/D600APP.BIN`. `./build_all.sh` rebuilds everything and refreshes the `card` folder.
 
 ## When and where an app runs
@@ -29,12 +29,15 @@ same contract as the Classic Lantern loader, so an app also works on its own as
 1. The user holds the zoom-out (ISO) button alone for 2–60 seconds and releases it.
 2. The loader (in the patched firmware) reads `A:\D600MOD\D600APP.BIN`, allocates memory for it,
    checks it, flushes the caches and calls the app's entry code. Normally that file is the
-   launcher, which does the same for each app listed in `APPS.TXT`.
+   launcher, which does the same for each app in the `APPS` folder.
 3. The entry code in `sdk/app_crt.s` relocates the app to wherever it was loaded and calls
 
    ```c
-   int app_main(u32 package_address, u32 *callback_slot);
+   int app_main(u32 package_address, u32 *callback_slot, const cl_ctx *ctx);
    ```
+
+   `cl_app_dir(ctx)` returns the app's folder (for example `"A:\APPS\MYAPP"`) when it was loaded
+   by the launcher, or 0 when it was loaded directly. Use it to find the app's own files.
 
 4. If the app registered a long-press handler, every later long press calls
 
@@ -77,13 +80,13 @@ registers the firmware expects. Read [apps/peaking](../apps/peaking) and
 
 | File | What it is |
 |---|---|
-| `d600.h` | Firmware functions and addresses: card files (`CF_*`), `cl_malloc`, millisecond clock, button map, long-press registration. |
+| `d600.h` | Firmware functions and addresses: card files and folders (`CF_*`), `cl_malloc`, millisecond clock, button map, long-press registration, launcher context. |
 | `app_crt.s` | Entry code (self-relocation), long-press trampoline, `cl_dly_tsk`, `flush_caches`. |
 | `app.ld` | Linker script. |
 | `mkapp.py` | Builds the package: links at three addresses, builds and checks the relocation table, writes the header. |
 
 Card paths need a drive letter and 8.3 names: `A:\LOGS\HELLO.TXT` (`A:` is slot 1).
-Write logs to `A:\LOGS`, and keep your app's other files in `A:\D600MOD`.
+Write logs to `A:\LOGS`, and keep your app's other files in its own folder.
 
 ## Package format ("D6MR")
 

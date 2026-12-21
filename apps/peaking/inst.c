@@ -31,17 +31,25 @@ static void save(void){ CF_mkdir("A:\\LOGS",0); int fd=CF_create("A:\\LOGS\\D600
 static void step(const char *s, u32 v){ ps(s); ph(v); nl(); }
 static fn_t F(u32 base,int i){ return (fn_t)(*(volatile u32*)(base+4*i)); }
 
+typedef struct { u32 magic; const char *dir; } cl_ctx;      /* from the launcher (sdk/d600.h) */
+static const char *app_dir(const cl_ctx *c){
+    u32 a=(u32)c;
+    if(a<0x9E000000u || a>=0xA0000000u || (a&3)) return 0;
+    return c->magic==0x434C4150u ? c->dir : 0;
+}
+static const char *g_dir;
 static int inst_body(u32 pkg, u32 *cbslot);
-int inst_main(u32 pkg, u32 *cbslot)
+int inst_main(u32 pkg, u32 *cbslot, const cl_ctx *ctx)
 {
     tp=sbuf;
+    g_dir=app_dir(ctx);
     int r=inst_body(pkg, cbslot);
     save();
     return r;
 }
 static int inst_body(u32 pkg, u32 *cbslot)
 {
-    ps("Classic Lantern D600 installer 1.0 (v26, peaking, loaded with the zoom-out button)"); nl();
+    ps("Classic Lantern D600 focus peaking 1.1 installer"); nl();
     step("loaded at ",pkg);
     {
         u32 v=((volatile u32*)0x9E51AB20)[0x65];
@@ -68,6 +76,12 @@ static int inst_body(u32 pkg, u32 *cbslot)
     u32 r=F(base,2)(base);
     step("P4 ping (must be base^5A5A5A5A) ",r);
     if(r!=(base^0x5A5A5A5Au)) return 0;
+    if(g_dir){                                   /* settings file in the app's own folder */
+        char *d=(char*)((volatile u32*)base)[7]; const char *q=g_dir; u32 n=0;
+        while(*q && n<34){ d[n++]=*q++; }
+        q="\\PEAKING.TXT"; while(*q) d[n++]=*q++; d[n]=0;
+        ps("settings file "); ps(d); nl();
+    }
     r=F(base,3)(base);
     step("P5 prepared, original entry 0x65 (must be 001AB50A) ",r);
     r=F(base,4)(base);

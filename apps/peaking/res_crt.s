@@ -10,7 +10,7 @@ _res_header:
  .long res_selftest
  .long res_hook
  .long res_cb
- .long _img_end
+ .long g_cfgpath          /* [7] settings file path, set by the installer before res_prepare */
  .global irq_wrap
 irq_wrap:                   /* offset 0x20 */
  st rp,@-r15

@@ -40,9 +40,32 @@ extern void cl_callback(void);            /* trampoline to app_on_long_press(), 
 /* Register app_on_long_press() so later long presses of the zoom-out button call it. */
 #define CL_REGISTER_LONG_PRESS(cbslot) do { if (cbslot) *(cbslot) = (u32)cl_callback; } while (0)
 
+/* Card functions to list a folder. path like "A:\\APPS" (no trailing backslash).
+   cl_readdir returns >= 0 for an entry, CL_DIR_END at the end, < 0 on error.
+   The entry buffer has the same layout as the CF_stat buffer (0x220 bytes):
+   +0 name as "NAME.EXT" (C string), +0x20E attributes (0x10 = folder), +0x214 size. */
+typedef int (*cl_opendir_t)(const char *path, u32 *dir);
+typedef int (*cl_readdir_t)(u32 dir, void *entry544);
+typedef int (*cl_closedir_t)(u32 dir);
+#define CF_opendir  ((cl_opendir_t) 0x0016E5DC)
+#define CF_readdir  ((cl_readdir_t) 0x0016E648)
+#define CF_closedir ((cl_closedir_t)0x0016E67C)
+#define CL_DIR_END  ((int)0x80000030)
+#define CL_ATTR_DIR 0x10
+
+/* Context the launcher passes to each app (third argument of app_main). */
+#define CL_CTX_MAGIC 0x434C4150u           /* "CLAP" */
+typedef struct { u32 magic; const char *dir; } cl_ctx;   /* dir: the app's folder, e.g. "A:\\APPS\\PEAKING" */
+/* The app's folder, or 0 when the app was loaded without the launcher (then R6 is not a context). */
+static inline const char *cl_app_dir(const cl_ctx *c){
+    u32 a = (u32)c;
+    if (a < 0x9E000000u || a >= 0xA0000000u || (a & 3)) return 0;
+    return c->magic == CL_CTX_MAGIC ? c->dir : 0;
+}
+
 /* What the app provides:
-     int  app_main(u32 package_address, u32 *callback_slot);   first long press, in the button task
+     int  app_main(u32 package_address, u32 *callback_slot, const cl_ctx *ctx);   first long press
      void app_on_long_press(u32 event);                         optional; event = 1 */
-int  app_main(u32 pkg, u32 *cbslot);
+int  app_main(u32 pkg, u32 *cbslot, const cl_ctx *ctx);
 void app_on_long_press(u32 event);
 #endif

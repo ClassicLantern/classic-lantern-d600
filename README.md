@@ -13,7 +13,7 @@ new versions of apps are just files you copy to the card. No more flashing.
 
 - The camera powers on and behaves exactly like stock. Nothing is loaded and the card is not read.
 - Hold **only** the zoom-out (ISO) button for more than 2 seconds and release it: Classic Lantern
-  loads the apps listed in `D600MOD/APPS.TXT` on the card in slot 1 and runs them.
+  loads every app in the `APPS` folder of the card in slot 1 and runs them.
 - Apps stay active until you turn the camera off with the power switch.
 - This repository contains no Nikon firmware, original or modified. The patcher applies the
   changes on your own computer to the official file you download from Nikon.
@@ -22,7 +22,7 @@ new versions of apps are just files you copy to the card. No more flashing.
 
 | App | What it does |
 |---|---|
-| [Launcher](apps/launcher/launcher.c) | Loads every app listed in `D600MOD/APPS.TXT`. Installed by default. |
+| [Launcher](apps/launcher/launcher.c) | Loads every app in the `APPS` folder. Installed by default. |
 | [Focus peaking](apps/peaking/README.md) | Marks in-focus edges in red in Live View, with automatic low-light noise filtering. |
 | [Hello](apps/hello/hello.c) | Minimal example for developers: writes a text file on each long press. |
 
@@ -83,23 +83,23 @@ The firmware version still reads C 1.04.
 
 ## 3. Install the apps (on the card)
 
-Copy the folder `card/D600MOD` from this repository to the **root** of the card in slot 1:
+Copy the contents of the `card` folder of this repository to the **root** of the card in slot 1:
 
 ```
-D600MOD/D600APP.BIN       the launcher (Classic Lantern runs this file)
-D600MOD/APPS.TXT          the apps the launcher loads, one per line
-D600MOD/APPS/PEAKING.BIN  focus peaking
-D600MOD/APPS/HELLO.BIN    example app (not listed in APPS.TXT by default)
-D600MOD/PEAKING.TXT       focus peaking settings
-LOGS/                     created by the apps for their logs
+D600MOD/D600APP.BIN        the launcher (Classic Lantern runs this file; do not move it)
+APPS/PEAKING/PEAKING.BIN   focus peaking: each app in its own folder,
+APPS/PEAKING/PEAKING.TXT   with the program named like the folder, plus its own files
+LOGS/                      created by the apps for their logs
 ```
 
-To choose the apps, edit `APPS.TXT`: one file name from `D600MOD/APPS` per line; lines starting
-with `#` are ignored. To add or update an app, copy its file into `D600MOD/APPS` and list it. No
-flashing. `LOGS/LAUNCHER.TXT` shows what was loaded. Checksums of the files are in
-`card/SHA256SUMS.txt`.
+- **Add an app:** copy its folder into `APPS`. **Remove it:** delete or move its folder.
+  **Disable it without deleting:** rename its `.BIN` (for example to `PEAKING.OFF`).
+- Folder names: 1–8 letters, digits, `_` or `-`. Apps load in alphabetical order, up to 8.
+- Optional: an `APPS/APPS.TXT` with one folder name per line loads only those, in that order.
+- `LOGS/LAUNCHER.TXT` shows what was found and loaded. Checksums are in `card/SHA256SUMS.txt`.
 
-You can also skip the launcher and put a single app directly as `D600MOD/D600APP.BIN`.
+No flashing for any of this. You can also skip the launcher and put a single app directly as
+`D600MOD/D600APP.BIN`.
 
 ## 4. Run it
 
