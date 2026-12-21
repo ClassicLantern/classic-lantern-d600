@@ -36,7 +36,7 @@ void *memcpy(void *d, const void *s, unsigned n){ u8 *p=d; const u8 *q=s; while(
 #include "peak.h"
 static pk_state g_pk;
 
-#define SENS_DEF 2
+#define SENS_DEF 0
 static const u32 sens_base[4]={12,9,6,4};     /* level 0 = fewest marks ... 3 = most marks */
 u32 g_base;                                     /* threshold base in use */
 #define KB_DEF 10
@@ -162,7 +162,7 @@ u32 res_log(u32 ev){
     g_ncalls++; I.tim_dump=now_tim(); I.dumps=g_ncalls;
     CF_mkdir("A:\\LOGS",0);
     tp=TXTBUF;
-    ps("Classic Lantern D600 focus peaking 1.1, log #"); pd(g_ncalls); nl();
+    ps("Classic Lantern D600 focus peaking 1.2, log #"); pd(g_ncalls); nl();
     ps("PEAKING.TXT level/base "); pd(g_sens); ps(", threshold base "); pd(g_base);
     ps(" ["); ps(g_cfgpath); ps("]");
     ps(g_cfg==1?" (from PEAKING.TXT)":g_cfg==2?" (PEAKING.TXT not valid: default)":" (no PEAKING.TXT: default)"); nl();

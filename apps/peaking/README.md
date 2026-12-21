@@ -16,11 +16,11 @@ and press **LV**. Peaking stays active until you turn the camera off with the po
 
 ## PEAKING.TXT
 
-One line of text. Examples: `2`, `0`, `0 B20`, `2 B0`.
+One line of text. Examples: `0`, `2`, `0 B20`, `2 B0`.
 
 | Value | Meaning |
 |---|---|
-| `0`, `1`, `2`, `3` | Sensitivity level: `0` fewest marks … `3` most marks. Default `2`. |
+| `0`, `1`, `2`, `3` | Sensitivity level: `0` fewest marks … `3` most marks. Default `0`. |
 | `10` … `40` | Threshold base set directly (level 1 = 9, level 0 = 12). Higher = fewer marks. |
 | `B0` … `B30` | Fix the strength of the low-light filter. `B0` = off. Without a `B` it is automatic. |
 

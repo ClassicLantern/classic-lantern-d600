@@ -49,7 +49,7 @@ int inst_main(u32 pkg, u32 *cbslot, const cl_ctx *ctx)
 }
 static int inst_body(u32 pkg, u32 *cbslot)
 {
-    ps("Classic Lantern D600 focus peaking 1.1 installer"); nl();
+    ps("Classic Lantern D600 focus peaking 1.2 installer"); nl();
     step("loaded at ",pkg);
     {
         u32 v=((volatile u32*)0x9E51AB20)[0x65];
