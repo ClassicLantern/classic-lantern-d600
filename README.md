@@ -34,7 +34,7 @@ Writing your own app: see [docs/APPS.md](docs/APPS.md).
 
 Classic Lantern patches the camera firmware (951 bytes) and runs a few dozen new instructions
 every time a button changes state. It was tested in an FR emulator with the real patched code
-and on one D600 (launcher and focus peaking with an exFAT card), but:
+and on one D600 (launcher and focus peaking, with FAT32 and exFAT cards), but:
 
 - **If something went wrong in the button handling, the buttons could stop responding.** Without
   buttons you cannot reach the firmware update menu to go back, and the camera would need a
