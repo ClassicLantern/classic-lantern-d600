@@ -30,6 +30,27 @@ Ready-to-copy binaries of all of them are in the [card](card) folder of this rep
 
 Writing your own app: see [docs/APPS.md](docs/APPS.md).
 
+## Tested on a real camera
+
+Everything in this repository has been run on a real Nikon D600 (firmware C 1.04), not only in
+an emulator. The results below come from the logs the camera itself wrote to the card; the
+unedited files are in [docs/camera-tests](docs/camera-tests).
+
+- **Firmware patch:** flashed on the camera, which powers on and behaves exactly like stock.
+  Loading apps with a long press of the zoom-out (ISO) button works.
+- **Launcher:** finds the app folders in `APPS` and starts them, on a card formatted in the
+  camera (FAT32) and on one formatted on a PC (exFAT).
+- **Focus peaking:** on the camera it takes 11–12 ms per Live View image on average (16–19 ms at
+  most). The Live View frame rate does not drop; changing camera settings while in Live View can
+  feel slightly slower. In the FAT32 run, 518 of 519 Live View images got peaking and none had
+  an unexpected format.
+- **Low light:** on a dark scene captured from the camera's own Live View, the automatic noise
+  filter cut isolated false marks from 462 to 183 while keeping the real edges.
+- Used in real shooting with manual-focus lenses, including a 24 mm f/1.4 wide open.
+
+It has been tested on **one** camera so far. If you try it on yours, please open an issue with
+your `LOGS` folder, whether it works or not.
+
 ## Risks: read this first
 
 Classic Lantern patches the camera firmware (951 bytes) and runs a few dozen new instructions

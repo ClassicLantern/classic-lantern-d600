@@ -1,0 +1,5 @@
+Classic Lantern D600 launcher 1.1, loaded at 9E3B6DA0
+folders in APPS:
+  PEAKING (folder)
+APPS\PEAKING\PEAKING.BIN: loaded, long-press handler registered
+apps running: 1

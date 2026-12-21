@@ -1,0 +1,12 @@
+Classic Lantern D600 focus peaking 1.1 installer
+loaded at 9E3B3A10
+P1 malloc 9E3A45C4
+P2 copied and relocated at 9E3A45C4
+P3 caches flushed 00000000
+P4 ping (must be base^5A5A5A5A) C4601F9E
+settings file A:\APPS\PEAKING\PEAKING.TXT
+P5 prepared, original entry 0x65 (must be 001AB50A) 001AB50A
+P6 wrapper self-test (1 = good) 00000001
+P7 interrupt hooked (1 = yes) 00000301
+P8 long-press callback at 9E3A4624
+P9 installation finished 00000000

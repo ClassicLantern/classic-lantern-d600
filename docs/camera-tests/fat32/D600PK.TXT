@@ -1,0 +1,13 @@
+Classic Lantern D600 focus peaking 1.2, log #1
+PEAKING.TXT level/base 0, threshold base 12 [A:\APPS\PEAKING\PEAKING.TXT] (from PEAKING.TXT)
+brightness threshold: automatic, now B10
+threshold per brightness zone (dark to bright): 14 16 16 16 14 14 14 14
+TftTask entries wrapped: 3
+Live View frames: 315, images received: 519
+images with peaking: 518, with unexpected format: 0
+time per image: average 11 ms, max 16 ms
+  of which analysis: average 11 ms, max 15 ms
+  of which repaint: average 0 ms, max 3 ms
+slices analysed per image (average x10): 22, full rounds: 147, overflows: 0
+noise (median) 1, current threshold 14
+capture saved: LOGS\CAP01.BIN, 307200 bytes in chunks of 20 rows
