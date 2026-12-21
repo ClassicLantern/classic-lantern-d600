@@ -1,0 +1,105 @@
+{
+ "format": "classic-lantern-patch-1",
+ "camera": "Nikon D600",
+ "firmware": "C 1.04 (D600_0104.bin)",
+ "name": "Classic Lantern loader v1 (zoom-out button long press)",
+ "input": {
+  "size": 12583042,
+  "sha256": "61a75874490076b7d893f7cd0c936e8a50d7352613029c975582e389910953af"
+ },
+ "output": {
+  "size": 12583042,
+  "sha256": "8479c14e91e328e9f58d9587d994017a4c04f9ba936586b46abc3c9f089dd07e"
+ },
+ "note": "Offsets and bytes refer to the encrypted update file as distributed by Nikon. Only new bytes are stored; no Nikon code is included.",
+ "changes": [
+  {
+   "offset": 1910092,
+   "bytes": "3cc10dee206a"
+  },
+  {
+   "offset": 1912508,
+   "bytes": "947d5331290c"
+  },
+  {
+   "offset": 1919630,
+   "bytes": "cff596321bc8"
+  },
+  {
+   "offset": 4767018,
+   "bytes": "33f6551dc27bf015"
+  },
+  {
+   "offset": 6232914,
+   "bytes": "062c3090b6f9c73d024dd2b1478f3543"
+  },
+  {
+   "offset": 6232932,
+   "bytes": "9b85ed241aad48b4e9c8ab03878c80463b9d77440a4e733909d0a7d8bd9347bf4c49de826d2d331ce35385ff5ff1bb154a6dd7ea98a10a79c4a3af1ce9df60d8df8b48a493a6a79739db48e238e04317251bc7ab1309c17952fe6bbbefcaeede3fd121b2821fe8efcea1b4ebe25fabea1c4af88321d66916388a0b4e8dcf63980835b5a34bf5913ba93d0174d19ae6a576b83b3c4dd0f4237350973eb00b101f6150a6f7fdac9e7269f182eac0a853b42dc4afab5a29ebec6d81ece27c711dfa1b2b486ff33bc81123ba80649b63549e6bcfbb241dc4cfae48a83775b49aafbbe5127990dbab45825065ab2f10c9fe445707b0803f2f0d5e0b3b"
+  },
+  {
+   "offset": 6233202,
+   "bytes": "257253a047d06d4a593cc5"
+  },
+  {
+   "offset": 6233214,
+   "bytes": "91f5d9d766ba81f19884af7b37a06d90c42f81ba0df788"
+  },
+  {
+   "offset": 6233238,
+   "bytes": "a1b63c16c3e8de99d9152082256349f3a3ddc1e97a595244013c6a65f327e02635b0ded0877f95bdcfafa1197bcd9a215c1e59cb317913f3b0af3cf7728894d3f2ed1bee81ed"
+  },
+  {
+   "offset": 6233309,
+   "bytes": "93f31d"
+  },
+  {
+   "offset": 6233313,
+   "bytes": "327ecbf71fc0c1ea67296ad265e9a6e4617d6cb64348"
+  },
+  {
+   "offset": 6233336,
+   "bytes": "dd26"
+  },
+  {
+   "offset": 6233339,
+   "bytes": "99aa9614866427c0ebc436eda44e1156902f461ef58c7ef56345b2c029b26a9758970d04a4102493a5a2dd82012bc44a2cc21b64b9b4c4e4fc991648a2d76db0a123d94c2ccf19d857c2a3e34ba3620a54abc69270ab7ccddf1fb38ca35e8250c5e82d667c3e4939785cb9ea7cff293bce9904f1099a54fd5b2e5949393c5b03485f5d39e2a2553619e9e148edbbd30c26bf8abf79"
+  },
+  {
+   "offset": 6233489,
+   "bytes": "25e57c415c45c4ec90153ec9610c90d78461e23a25793bc5058dcfa271f57891d95e982ed8f97a39a2eb2f9cd477dd86ece3eae0ff927311263265e212ca747eea1eb42274e269eeb85f697e9a91"
+  },
+  {
+   "offset": 6233568,
+   "bytes": "bd9b"
+  },
+  {
+   "offset": 6233571,
+   "bytes": "0e85c14f1f7cbac605d2061e11ac041c895521e156c0b1a07f34d4e3285d2e47a7c8365d2d3b65711133e99dde4161eeedf71ba5c126639c0f1aad9020bcb6793cf1d68eeb0ddf1469b7af0898c2aad545e5f50f4cce832a810cc638dc8733dc5a4caa1974f05f90ba8481e21a38e54b9fb5ed0f0f6505"
+  },
+  {
+   "offset": 6233692,
+   "bytes": "18e0cc223831d20efa14e2f75583d0d3"
+  },
+  {
+   "offset": 6233709,
+   "bytes": "ef8509bd7e55568e757617522c2760087506f3e6ad2f4143ca736545"
+  },
+  {
+   "offset": 6233740,
+   "bytes": "bb02d64be6e0aba65ae6efe9df5bb0"
+  },
+  {
+   "offset": 6233758,
+   "bytes": "08bb"
+  },
+  {
+   "offset": 6233761,
+   "bytes": "61465a93fddb43b5845a74ed6c4f39e8e653969476be9a282ec4c6837724434ab768de71cdb755b220db4e6798cbc9854e89f971db1ca6a22be5b57617dad722f6512b3e0e97013d25f58abf0d595e9298e434d2293e1c5ce8f69fcd4825362e20ea49d77c8967638d686d9816562720bf9d8fd2a0"
+  },
+  {
+   "offset": 12583024,
+   "bytes": "3a31"
+  }
+ ]
+}
