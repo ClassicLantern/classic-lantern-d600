@@ -5,6 +5,7 @@ out/
 *.elf
 apps/*/res_img.h
 apps/*/*.bin
+apps/*/*.BIN
 # never commit Nikon firmware, original or patched
 D600_*.bin
 b910104a.bin

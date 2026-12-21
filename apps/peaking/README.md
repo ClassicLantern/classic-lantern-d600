@@ -7,12 +7,9 @@ out while real edges stay marked.
 
 ## Install
 
-Copy into the folder `D600MOD` on the card in slot 1:
-
-```
-D600MOD/D600APP.BIN    this app
-D600MOD/PEAKING.TXT    settings (optional)
-```
+With the launcher (default): the file is `D600MOD/APPS/PEAKING.BIN`, listed in `D600MOD/APPS.TXT`.
+Without the launcher: copy it as `D600MOD/D600APP.BIN`. In both cases the settings file is
+`D600MOD/PEAKING.TXT` (optional).
 
 Then: turn the camera on, hold the zoom-out (ISO) button for more than 2 seconds and release it,
 and press **LV**. Peaking stays active until you turn the camera off with the power switch.

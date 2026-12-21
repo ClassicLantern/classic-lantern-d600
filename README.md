@@ -13,7 +13,7 @@ new versions of apps are just files you copy to the card. No more flashing.
 
 - The camera powers on and behaves exactly like stock. Nothing is loaded and the card is not read.
 - Hold **only** the zoom-out (ISO) button for more than 2 seconds and release it: Classic Lantern
-  loads the app in `D600MOD/` on the card in slot 1 and runs it.
+  loads the apps listed in `D600MOD/APPS.TXT` on the card in slot 1 and runs them.
 - Apps stay active until you turn the camera off with the power switch.
 - This repository contains no Nikon firmware, original or modified. The patcher applies the
   changes on your own computer to the official file you download from Nikon.
@@ -22,11 +22,11 @@ new versions of apps are just files you copy to the card. No more flashing.
 
 | App | What it does |
 |---|---|
+| [Launcher](apps/launcher/launcher.c) | Loads every app listed in `D600MOD/APPS.TXT`. Installed by default. |
 | [Focus peaking](apps/peaking/README.md) | Marks in-focus edges in red in Live View, with automatic low-light noise filtering. |
 | [Hello](apps/hello/hello.c) | Minimal example for developers: writes a text file on each long press. |
 
-For now one app is loaded at a time (`D600MOD/D600APP.BIN`). A launcher app that runs several
-apps from the card is planned; it will not need another flash.
+Ready-to-copy binaries of all of them are in the [card](card) folder of this repository.
 
 Writing your own app: see [docs/APPS.md](docs/APPS.md).
 
@@ -54,8 +54,8 @@ Use a fully charged battery and keep a copy of the official `D600_0104.bin`.
 - The official firmware file `D600_0104.bin`, version 1.04, from Nikon's download center. Do not
   rename or edit it.
 - Python 3 on your computer (no extra packages).
-- From the Releases page of this repository: `cl_patch.py`, `d600_c104_loader_v1.json`, and the
-  app you want (for example `D600APP.BIN` from focus peaking).
+- From this repository (green **Code** button → **Download ZIP**, or the Releases page): the
+  `patcher` folder and the `card` folder.
 
 ## 1. Patch the firmware (on your computer)
 
@@ -81,33 +81,40 @@ Expected SHA-256 of the result:
 
 The firmware version still reads C 1.04.
 
-## 3. Install an app (on the card)
+## 3. Install the apps (on the card)
 
-In the root of the card in slot 1, create a folder `D600MOD` and copy the app into it as
-`D600APP.BIN`, plus any settings file the app uses:
+Copy the folder `card/D600MOD` from this repository to the **root** of the card in slot 1:
 
 ```
-D600MOD/D600APP.BIN    the app
-D600MOD/...            the app's own files (for example PEAKING.TXT)
-LOGS/                  created by apps for their logs
+D600MOD/D600APP.BIN       the launcher (Classic Lantern runs this file)
+D600MOD/APPS.TXT          the apps the launcher loads, one per line
+D600MOD/APPS/PEAKING.BIN  focus peaking
+D600MOD/APPS/HELLO.BIN    example app (not listed in APPS.TXT by default)
+D600MOD/PEAKING.TXT       focus peaking settings
+LOGS/                     created by the apps for their logs
 ```
 
-To change app or update it, replace the file. No flashing.
+To choose the apps, edit `APPS.TXT`: one file name from `D600MOD/APPS` per line; lines starting
+with `#` are ignored. To add or update an app, copy its file into `D600MOD/APPS` and list it. No
+flashing. `LOGS/LAUNCHER.TXT` shows what was loaded. Checksums of the files are in
+`card/SHA256SUMS.txt`.
+
+You can also skip the launcher and put a single app directly as `D600MOD/D600APP.BIN`.
 
 ## 4. Run it
 
 1. Turn the camera on normally.
 2. Hold **only** the zoom-out (ISO) button for more than 2 seconds, then release it. Loading
    happens when you release; the card light flashes briefly.
-3. Use the app (for focus peaking: press **LV**).
+3. Use the apps (for focus peaking: press **LV**).
 
 - Holding another button at the same time cancels the long press. A short press keeps its normal
   function.
 - Holding ISO for more than 2 seconds while turning the dial, or holding zoom-out in playback,
-  also loads the app. It loads only once per power-on, but avoid doing it while recording video
+  also loads the apps. They load only once per power-on, but avoid doing it while recording video
   or while the card light is on.
-- Once an app is running, later long presses are passed to the app (focus peaking uses them to
-  write a log). The card is not read again.
+- Once the apps are running, later long presses are passed to them (focus peaking uses them to
+  write a log and a capture). The card is not read for loading again.
 
 ## Going back to the official firmware
 

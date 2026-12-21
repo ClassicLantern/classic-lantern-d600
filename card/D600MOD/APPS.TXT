@@ -1,0 +1,2 @@
+# Classic Lantern D600: apps to load, one per line, from the folder D600MOD/APPS
+PEAKING.BIN

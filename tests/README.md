@@ -17,6 +17,8 @@ built with `loader/build.sh`.
 
 - `AppTest`: runs any app package through the real loader v1: first long press (load and run),
   second long press (callback). Example: `java -Droot=.. AppTest HELLO.BIN "long presses: 1" "long presses: 2"`.
+  Extra card files with `-Dfiles="A:\D600MOD\APPS.TXT=path;A:\D600MOD\APPS\PEAKING.BIN=path"`,
+  which is how the launcher is tested with several apps.
 
 - `LoaderTest`: full test of the loader with the focus peaking app. Runs the real loader v1 (`loader/build/keyhook.bin`) and the real module
   (`apps/peaking/out/D600APP.BIN`), simulating the card functions, `movie_malloc` and the OS

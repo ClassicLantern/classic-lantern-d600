@@ -72,6 +72,12 @@ public class AppTest {
         cpu=new FrCPUState(STUB); Platform pf=new Platform(new MasterClock()); pf.setCpuState(cpu); pf.setMemory(mem);
         emu=new FrEmulator(pf); emu.setContext(mem,cpu,new FrInterruptController(pf));
         files.put("A:\\D600MOD\\D600APP.BIN",Files.readAllBytes(Paths.get(a[0])));
+        // extra card files: -Dfiles="A:\\D600MOD\\APPS.TXT=path;A:\\D600MOD\\APPS\\X.BIN=path"
+        for(String kv: System.getProperty("files","").split(";")) if(kv.contains("=")){ String[] p=kv.split("=",2); files.put(p[0],Files.readAllBytes(Paths.get(p[1]))); }
+        // firmware tables used by apps that hook the display (focus peaking)
+        mem.store32(0x9E51AB20+0x65*4,0x001AB50A);
+        for(int i=0;i<3*0x268;i+=4) mem.store32(0x9E51AE84+i,0x001C7000);
+        for(int s0: new int[]{0x124,0x1D4,0x22C}) mem.store32(0x9E51AE84+s0,UPD_ORIG);
         String expect1=a.length>1?a[1]:null, expect2=a.length>2?a[2]:null;
         System.out.println("1) first long press: the loader runs the app "+a[0]);
         freshStack(); mallocShift=2; key(LUPA(),1000,FP); key(0,3500,FP);

@@ -19,13 +19,17 @@ Build an app:
 python3 sdk/mkapp.py D600APP.BIN apps/hello/hello.c
 ```
 
-Copy the result to `D600MOD/D600APP.BIN` on the card in slot 1.
+Copy the result to `D600MOD/APPS/` on the card in slot 1 and add its file name (8.3, for example
+`MYAPP.BIN`) to `D600MOD/APPS.TXT`. The launcher loads the listed apps in order with exactly the
+same contract as the Classic Lantern loader, so an app also works on its own as
+`D600MOD/D600APP.BIN`. `./build_all.sh` rebuilds everything and refreshes the `card` folder.
 
 ## When and where an app runs
 
 1. The user holds the zoom-out (ISO) button alone for 2–60 seconds and releases it.
 2. The loader (in the patched firmware) reads `A:\D600MOD\D600APP.BIN`, allocates memory for it,
-   checks it, flushes the caches and calls the app's entry code.
+   checks it, flushes the caches and calls the app's entry code. Normally that file is the
+   launcher, which does the same for each app listed in `APPS.TXT`.
 3. The entry code in `sdk/app_crt.s` relocates the app to wherever it was loaded and calls
 
    ```c
@@ -38,7 +42,8 @@ Copy the result to `D600MOD/D600APP.BIN` on the card in slot 1.
    void app_on_long_press(u32 event);   /* event = 1 */
    ```
 
-   and the card is not read again. If it did not, later long presses do nothing until power-off.
+   and the card is not read again (with the launcher, every app that registered one is called in
+   order). If it did not, later long presses do nothing for that app until power-off.
 
 Both run **in the camera's button task** (µITRON task 0x33, 8 KB stack). While your code runs,
 the camera does not process buttons. Return within a second or so. Card access and short sleeps
