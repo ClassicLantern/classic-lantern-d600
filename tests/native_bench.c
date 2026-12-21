@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 typedef unsigned int u32; typedef unsigned short u16; typedef unsigned char u8;
-#include "../modules/peaking/peak.h"
+#include "../apps/peaking/peak.h"
 static pk_state st;
 static volatile u32 clk;
 int main(int argc,char**argv){

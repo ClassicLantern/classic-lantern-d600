@@ -74,7 +74,7 @@ public class LoaderTest {
         mem.store32(0x9E51AB20+0x65*4,0x001AB50A);
         for(int i=0;i<3*0x268;i+=4) mem.store32(0x9E51AE84+i,0x001C7000);
         int[] sl={0x124,0x1D4,0x22C}; for(int s: sl) mem.store32(0x9E51AE84+s,UPD_ORIG);
-        byte[] mod=Files.readAllBytes(Paths.get(ROOT+"/modules/peaking/out/D600APP.BIN"));
+        byte[] mod=Files.readAllBytes(Paths.get(ROOT+"/apps/peaking/out/D600APP.BIN"));
         String APP="A:\\D600MOD\\D600APP.BIN";
 
         System.out.println("1) no file: hold 3 s and release");

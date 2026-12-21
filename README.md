@@ -1,22 +1,34 @@
 # Classic Lantern D600
 
-Focus peaking in Live View for the **Nikon D600 (firmware C 1.04)**, loaded from the memory card
-with a long press of the zoom-out (ISO) button. Part of Classic Lantern: open-source extensions for
-classic Nikon DSLRs, one repository per camera.
+A firmware modification for the **Nikon D600 (firmware C 1.04)** that lets the camera run apps
+from the memory card, in the spirit of Magic Lantern. You flash it once; after that, new apps and
+new versions of apps are just files you copy to the card. No more flashing.
 
 > **Classic Lantern is an independent project.** It is inspired by
 > [Magic Lantern](https://www.magiclantern.fm/) (Canon), WonderLantern (Nikon Z) and the
 > [NikonHacker](https://nikonhacker.com/) community, but it is not affiliated with any of them,
 > and it is not affiliated with, endorsed or supported by Nikon.
 
-- The camera powers on exactly like stock. Nothing is loaded and the card is not read until you
-  hold the zoom-out button.
-- Peaking marks in red the edges that are in focus. It measures how wide each edge transition is,
-  not just its contrast, so out-of-focus edges with strong contrast are not marked.
-- In low light the threshold adapts to the image noise, so isolated noisy dots are mostly
-  filtered out while real edges stay marked.
+## How it works
+
+- The camera powers on and behaves exactly like stock. Nothing is loaded and the card is not read.
+- Hold **only** the zoom-out (ISO) button for more than 2 seconds and release it: Classic Lantern
+  loads the app in `D600MOD/` on the card in slot 1 and runs it.
+- Apps stay active until you turn the camera off with the power switch.
 - This repository contains no Nikon firmware, original or modified. The patcher applies the
   changes on your own computer to the official file you download from Nikon.
+
+## Apps
+
+| App | What it does |
+|---|---|
+| [Focus peaking](apps/peaking/README.md) | Marks in-focus edges in red in Live View, with automatic low-light noise filtering. |
+| [Hello](apps/hello/hello.c) | Minimal example for developers: writes a text file on each long press. |
+
+For now one app is loaded at a time (`D600MOD/D600APP.BIN`). A launcher app that runs several
+apps from the card is planned; it will not need another flash.
+
+Writing your own app: see [docs/APPS.md](docs/APPS.md).
 
 ## Risks: read this first
 
@@ -29,6 +41,9 @@ and on one D600, but:
   service repair. This has not happened in testing, but it is the main risk.
 - Flashing any firmware carries a risk if the battery runs out or the card is removed during the
   update.
+- Apps run inside the camera's own software. A faulty app can freeze the camera until you turn it
+  off (removing the battery if needed); because nothing loads at power-on, the camera then starts
+  normally.
 - No warranty of any kind. Nikon does not support this.
 
 Use a fully charged battery and keep a copy of the official `D600_0104.bin`.
@@ -39,8 +54,8 @@ Use a fully charged battery and keep a copy of the official `D600_0104.bin`.
 - The official firmware file `D600_0104.bin`, version 1.04, from Nikon's download center. Do not
   rename or edit it.
 - Python 3 on your computer (no extra packages).
-- From the Releases page of this repository: `cl_patch.py`, `d600_c104_loader_v1.json`,
-  `D600APP.BIN` and `PEAKING.TXT`.
+- From the Releases page of this repository: `cl_patch.py`, `d600_c104_loader_v1.json`, and the
+  app you want (for example `D600APP.BIN` from focus peaking).
 
 ## 1. Patch the firmware (on your computer)
 
@@ -55,7 +70,7 @@ changes and checks that the result is exactly the tested build. It writes
 Expected SHA-256 of the result:
 `8479c14e91e328e9f58d9587d994017a4c04f9ba936586b46abc3c9f089dd07e`
 
-## 2. Flash it (on the camera)
+## 2. Flash it (on the camera, once)
 
 1. Charge the battery fully. Put a card in **slot 1**.
 2. Copy `patched/D600_0104.bin` to the **root** of the card as `D600_0104.bin`.
@@ -66,50 +81,33 @@ Expected SHA-256 of the result:
 
 The firmware version still reads C 1.04.
 
-## 3. Prepare the card
+## 3. Install an app (on the card)
 
-In the root of the card in slot 1, create a folder `D600MOD` and put inside:
+In the root of the card in slot 1, create a folder `D600MOD` and copy the app into it as
+`D600APP.BIN`, plus any settings file the app uses:
 
 ```
-D600MOD/D600APP.BIN    the peaking module
-D600MOD/PEAKING.TXT    settings (optional)
+D600MOD/D600APP.BIN    the app
+D600MOD/...            the app's own files (for example PEAKING.TXT)
+LOGS/                  created by apps for their logs
 ```
 
-Logs are written to a `LOGS` folder in the root of the card.
+To change app or update it, replace the file. No flashing.
 
-## 4. Use it
+## 4. Run it
 
 1. Turn the camera on normally.
 2. Hold **only** the zoom-out (ISO) button for more than 2 seconds, then release it. Loading
    happens when you release; the card light flashes briefly.
-3. Press **LV**. In-focus edges are shown in red.
-
-Peaking stays active until you turn the camera off with the power switch.
+3. Use the app (for focus peaking: press **LV**).
 
 - Holding another button at the same time cancels the long press. A short press keeps its normal
   function.
 - Holding ISO for more than 2 seconds while turning the dial, or holding zoom-out in playback,
-  also loads the modules. This is harmless (they load only once per power-on), but avoid it while
-  recording video or while the card light is on.
-- A second long press after loading writes `LOGS/D600PK.TXT` (statistics) and, in Live View, saves
-  the current image without marks as `LOGS/CAPnn.BIN` (640×480, 8-bit grey). There is a short
-  pause while it saves.
-
-## PEAKING.TXT
-
-One line of text. Examples: `2`, `0`, `0 B20`, `2 B0`.
-
-| Value | Meaning |
-|---|---|
-| `0`, `1`, `2`, `3` | Sensitivity level: `0` fewest marks … `3` most marks. Default `2`. |
-| `10` … `40` | Threshold base set directly (level 1 = 9, level 0 = 12). Higher = fewer marks. |
-| `B0` … `B30` | Fix the strength of the low-light filter. `B0` = off. Without a `B` it is automatic. |
-
-Automatic mode (recommended) uses B10 in clean images, B20 with moderate noise and B30 in low
-light at high ISO. A fixed `B30` cleans low light very well but loses real marks in good light (fine
-detail such as hair), so it is not recommended as a permanent setting.
-
-The file is read when the module loads: after changing it, turn the camera off and load again.
+  also loads the app. It loads only once per power-on, but avoid doing it while recording video
+  or while the card light is on.
+- Once an app is running, later long presses are passed to the app (focus peaking uses them to
+  write a log). The card is not read again.
 
 ## Going back to the official firmware
 
@@ -117,21 +115,22 @@ Flash the unmodified `D600_0104.bin` from Nikon with the same steps as in sectio
 
 ## The settings-menu entry point (developers)
 
-The firmware patch also keeps an older entry point used for development: if a file
+The firmware patch also keeps an older entry point used during development: if a file
 `D600APP.BIN` with the old "D6AP" format is in the **root** of the card, entering
-SETUP MENU → Save/load settings runs it. Without that file the menu works as stock. Do not put the
-peaking module in the root of the card; it belongs in `D600MOD`.
+SETUP MENU → Save/load settings runs it. Without that file the menu works as stock. Apps belong in
+`D600MOD`, not in the root.
+
+## For developers
+
+- [docs/APPS.md](docs/APPS.md): how to write and build an app.
+- [docs/TECHNICAL.md](docs/TECHNICAL.md): how the firmware modification works.
+- [tests/README.md](tests/README.md): emulator and PC tests.
 
 ## Credits
 
 - [NikonHacker](https://nikonhacker.com/) for the firmware format, the FR disassembler and the
   emulator that made this possible.
 - Magic Lantern and WonderLantern for showing the way.
-
-## For developers
-
-Sources, build scripts and tests are in this repository; see [docs/TECHNICAL.md](docs/TECHNICAL.md)
-and [tests/README.md](tests/README.md).
 
 ## License
 

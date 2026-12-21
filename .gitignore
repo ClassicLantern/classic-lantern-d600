@@ -3,10 +3,9 @@ build/
 out/
 *.o
 *.elf
-d600/modules/peaking/res_img.h
-d600/modules/peaking/*.bin
+apps/*/res_img.h
+apps/*/*.bin
 # never commit Nikon firmware, original or patched
-*.BIN.orig
 D600_*.bin
 b910104a.bin
 patched/
