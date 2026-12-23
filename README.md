@@ -9,6 +9,20 @@ new versions of apps are just files you copy to the card. No more flashing.
 > [NikonHacker](https://nikonhacker.com/) community, but it is not affiliated with any of them,
 > and it is not affiliated with, endorsed or supported by Nikon.
 
+## The Classic Lantern family
+
+Classic Lantern is one project for different Nikon DSLRs, with one goal: letting them run apps from the
+memory card, starting with focus peaking for manual lenses. Each camera has its own repository:
+
+| Camera | Firmware | Repository |
+|---|---|---|
+| Nikon D600 | C 1.04 | this repository |
+| Nikon D3300 | 1.02 | [classic-lantern-d3300](https://github.com/ClassicLantern/classic-lantern-d3300) |
+
+They share the card layout, the idea of apps in folders and the focus peaking algorithm. **Their files are
+not interchangeable:** each camera has a different processor and firmware. Never flash or load the files
+of one camera on another.
+
 ## How it works
 
 - The camera powers on and behaves exactly like stock. Nothing is loaded and the card is not read.
